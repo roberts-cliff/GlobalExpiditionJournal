@@ -34,8 +34,8 @@ func setupTestDB(t *testing.T) func() {
 
 func TestAllModels(t *testing.T) {
 	models := AllModels()
-	if len(models) != 4 {
-		t.Errorf("expected 4 models, got %d", len(models))
+	if len(models) != 9 {
+		t.Errorf("expected 9 models, got %d", len(models))
 	}
 }
 

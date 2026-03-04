@@ -7,5 +7,10 @@ func AllModels() []interface{} {
 		&Country{},
 		&Visit{},
 		&ScrapbookEntry{},
+		&ChecklistCategory{},
+		&ChecklistItem{},
+		&ChecklistCompletion{},
+		&Award{},
+		&EarnedAward{},
 	}
 }

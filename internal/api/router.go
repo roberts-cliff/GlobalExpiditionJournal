@@ -90,6 +90,8 @@ func NewRouterWithConfig(db *gorm.DB, cfg RouterConfig) *gin.Engine {
 	userHandler := NewUserHandler(db)
 	visitHandler := NewVisitHandler(db)
 	scrapbookHandler := NewScrapbookHandler(db)
+	checklistHandler := NewChecklistHandler(db)
+	awardsHandler := NewAwardsHandler(db)
 	v1Auth := router.Group("/api/v1")
 	v1Auth.Use(middleware.AuthMiddleware(sessionManager))
 	{
@@ -112,6 +114,21 @@ func NewRouterWithConfig(db *gorm.DB, cfg RouterConfig) *gin.Engine {
 		v1Auth.DELETE("/scrapbook/entries/:id", scrapbookHandler.DeleteEntry)
 		v1Auth.GET("/scrapbook/countries/:countryId/entries", scrapbookHandler.GetEntriesByCountry)
 		v1Auth.GET("/scrapbook/stats", scrapbookHandler.GetStats)
+
+		// Checklist routes
+		v1Auth.GET("/checklist/categories", checklistHandler.ListCategories)
+		v1Auth.GET("/checklist/items", checklistHandler.ListItems)
+		v1Auth.GET("/checklist/items/:id", checklistHandler.GetItem)
+		v1Auth.POST("/checklist/items", checklistHandler.CreateItem)
+		v1Auth.GET("/checklist/completions", checklistHandler.ListCompletions)
+		v1Auth.POST("/checklist/completions", checklistHandler.CreateCompletion)
+		v1Auth.DELETE("/checklist/completions/:id", checklistHandler.DeleteCompletion)
+		v1Auth.GET("/checklist/progress", checklistHandler.GetProgress)
+
+		// Awards routes
+		v1Auth.GET("/awards", awardsHandler.ListAwards)
+		v1Auth.GET("/awards/earned", awardsHandler.ListEarnedAwards)
+		v1Auth.GET("/awards/status", awardsHandler.GetAwardStatus)
 	}
 
 	// File upload handling

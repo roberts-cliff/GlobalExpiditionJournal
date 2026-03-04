@@ -42,6 +42,9 @@ func main() {
 	if err := seed.Countries(database.GetDB()); err != nil {
 		log.Printf("Warning: failed to seed countries: %v", err)
 	}
+	if err := seed.Checklist(database.GetDB()); err != nil {
+		log.Printf("Warning: failed to seed checklist data: %v", err)
+	}
 
 	// Create router with configuration
 	routerCfg := api.RouterConfig{
